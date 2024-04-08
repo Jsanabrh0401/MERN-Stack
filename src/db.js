@@ -1,10 +1,11 @@
 import mongoose from "mongoose";
+import { MONGODB_URI } from "./config.js";
 
 export const connectDB = async () => {
-    try {
-        await mongoose.connect('mongodb+srv://juanhoyos0422:juan123456789@mernstack.anazi9g.mongodb.net/');
-        console.log('>>>>>Database connected');
-    } catch (error) {
-        console.log(error);
-    }
-}
+  try {
+    await mongoose.connect(MONGODB_URI);
+    console.log("MongoDB is connected");
+  } catch (error) {
+    console.error(error);
+  }
+};
